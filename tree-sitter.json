@@ -1,0 +1,39 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "xy_build",
+      "camelcase": "XYBuild",
+      "title": "XY Build",
+      "scope": "source.xy_build",
+      "file-types": [
+        "xybuild",
+        "xyb"
+      ],
+      "injection-regex": "^xy_build$",
+      "class-name": "TreeSitterXyBuild"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MPL 2.0",
+    "description": "XY Build grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Xyndra"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/Xyndra/tree-sitter-xy_build"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}
