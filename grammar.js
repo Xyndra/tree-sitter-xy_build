@@ -10,8 +10,21 @@
 module.exports = grammar({
   name: "xy_build",
 
+  extras: $ => [$.comment, /\s/],
+
   rules: {
-    // TODO: add the actual grammar rules
-    source_file: $ => "hello"
+    source_file: $ => repeat($.entry),
+    entry: $ => seq(
+      field("key", choice($.known_ident, $.unknown_ident)),
+      ":",
+      choice(
+        field("value", choice($.known_ident, $.unknown_ident)),
+        repeat1($.entry)
+      ),
+      ";"
+    ),
+    unknown_ident: $ => /"[^":\s]*"/,
+    known_ident: $ => /[^":;\s\/]+/,
+    comment: $ => choice(/\/\/[^\n]*/, /\/\*[^\*]*?\*\//),
   }
 });
